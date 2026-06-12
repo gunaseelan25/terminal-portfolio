@@ -2,11 +2,6 @@
 
 ![Terminal Portfolio](https://terminal.gunaseelan.dev/guna-terminal-og.png)
 
-A WebShell-inspired terminal portfolio built with the React feature set from
-[`satnaing/terminal-portfolio`](https://github.com/satnaing/terminal-portfolio)
-and the visual direction from
-[`dabit3/terminal-portfolio`](https://github.com/dabit3/terminal-portfolio).
-
 ## Features
 
 - React + TypeScript + Vite app architecture.

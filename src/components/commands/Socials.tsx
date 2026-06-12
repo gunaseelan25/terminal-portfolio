@@ -1,26 +1,43 @@
 import { useContext, useEffect } from "react";
 import { ProjectsIntro } from "../styles/Projects.styled";
-import { Cmd, HelpWrapper } from "../styles/Help.styled";
-import { checkRedirect, generateTabs, isArgInvalid } from "../../utils/funcs";
+import { Cmd, HelpWrapper, TerminalLink } from "../styles/Help.styled";
+import { checkRedirect, isArgInvalid } from "../../utils/funcs";
 import { termContext } from "../Terminal";
 import Usage from "../Usage";
 import { socialIds, socials } from "../../data/portfolio";
 import TypedOutput, { TypedOutputLine } from "../TypedOutput";
+
+const socialUrlColumn = 16;
+
+const getSocialGap = (label: string) =>
+  "\u00a0".repeat(Math.max(socialUrlColumn - label.length, 1));
 
 const socialLines: TypedOutputLine[] = [
   {
     content: <ProjectsIntro>Contact and social links:</ProjectsIntro>,
     text: "Contact and social links:",
   },
-  ...socials.map(({ id, title, url, tab }) => ({
-    content: (
-      <>
-        <Cmd>{`${id}. ${title}`}</Cmd>
-        {generateTabs(tab)}- {url}
-      </>
-    ),
-    text: `${id}. ${title} - ${url}`,
-  })),
+  ...socials.map(({ id, title, url }) => {
+    const label = `${id}. ${title}`;
+
+    return {
+      content: (
+        <>
+          <Cmd>{label}</Cmd>
+          {getSocialGap(label)}-{" "}
+          <TerminalLink
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={event => event.stopPropagation()}
+          >
+            {url}
+          </TerminalLink>
+        </>
+      ),
+      text: `${label} - ${url}`,
+    };
+  }),
 ];
 
 const Socials: React.FC = () => {
@@ -36,11 +53,13 @@ const Socials: React.FC = () => {
       index === 0 &&
       checkRedirect(rerender, currentCommand, "socials", socialIds)
     ) {
+      const socialId = Number(currentCommand[2]);
+
       socials.forEach(({ id, url }) => {
-        id === parseInt(arg[1]) && window.open(url, "_blank");
+        id === socialId && window.open(url, "_blank");
       });
     }
-  }, [arg, currentInput, index, rerender]);
+  }, [currentInput, index, rerender]);
 
   /* ===== check arg is valid ===== */
   const checkArg = () =>

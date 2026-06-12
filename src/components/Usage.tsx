@@ -9,13 +9,17 @@ type Props = {
 
 const arg = {
   themes: { placeholder: "theme-name", example: "green" },
-  projects: { placeholder: "project-no", example: projectIds[0] },
+  projects: { placeholder: "project-no", example: `${projectIds[0]} github` },
   socials: { placeholder: "social-no", example: socialIds[0] },
 };
 
 const Usage: React.FC<Props> = ({ cmd, marginY = false }) => {
   const action = cmd === "themes" ? "set" : "go";
-  const usage = `Usage: ${cmd} ${action} <${arg[cmd].placeholder}>`;
+  const projectTargetHint = " [demo|github|docs]";
+  const usage =
+    cmd === "projects"
+      ? `Usage: ${cmd} ${action} <${arg[cmd].placeholder}>${projectTargetHint}`
+      : `Usage: ${cmd} ${action} <${arg[cmd].placeholder}>`;
   const example = `eg: ${cmd} ${action} ${arg[cmd].example}`;
 
   return (
@@ -25,7 +29,16 @@ const Usage: React.FC<Props> = ({ cmd, marginY = false }) => {
           {
             content: (
               <>
-                Usage: {cmd} {action} &#60;{arg[cmd].placeholder}&#62;
+                {cmd === "projects" ? (
+                  <>
+                    Usage: {cmd} {action} &#60;{arg[cmd].placeholder}&#62;
+                    {projectTargetHint}
+                  </>
+                ) : (
+                  <>
+                    Usage: {cmd} {action} &#60;{arg[cmd].placeholder}&#62;
+                  </>
+                )}
               </>
             ),
             text: usage,
