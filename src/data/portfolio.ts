@@ -90,9 +90,9 @@ export const projects: Project[] = [
     id: 4,
     title: "Ethosx Operps",
     desc: "Derivatives trading platform spanning TradFi and crypto. Led smart contract integrations on Arbitrum and BSC, backend trade execution systems, and the frontend built with wagmi.",
-    url: "https://xyra.trade/swap",
-    github: "https://github.com/kanalabs",
-    docs: "https://docs.xyralabs.io/cross-chain-swaps/amm-dex-aggregator",
+    url: "https://operps.ethosx.finance",
+    github: "https://x.com/ethosx_finance?lang=en",
+    docs: "https://ethosx.gitbook.io/ethosx-kanalabs-operps",
   },
   {
     id: 5,

@@ -15,6 +15,18 @@ export const Cmd = styled.span`
     0 0 90px ${({ theme }) => theme.colors?.border};
 `;
 
+export const TerminalLink = styled.a`
+  color: ${({ theme }) => theme.colors?.command};
+  text-decoration: none;
+  text-shadow: 0 0 7px rgba(255, 255, 255, 0.45),
+    0 0 90px ${({ theme }) => theme.colors?.border};
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+`;
+
 export const CmdDesc = styled.span`
   color: ${({ theme }) => theme.colors?.text[200]};
   margin-bottom: 0.75rem;
