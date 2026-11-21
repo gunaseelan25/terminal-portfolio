@@ -12,6 +12,7 @@ import Welcome from "./commands/Welcome";
 import History from "./commands/History";
 import Projects from "./commands/Projects";
 import Repo from "./commands/Repo";
+import Resume from "./commands/Resume";
 import Socials from "./commands/Socials";
 import Theme from "./commands/Theme";
 import Themes from "./commands/Themes";
@@ -59,6 +60,7 @@ const Output: React.FC<Props> = ({ index, cmd }) => {
           projects: <Projects />,
           pwd: <GeneralOutput>{profile.cwd}</GeneralOutput>,
           repo: <Repo />,
+          resume: <Resume />,
           socials: <Socials />,
           theme: <Theme />,
           themes: <Themes />,

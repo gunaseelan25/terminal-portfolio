@@ -2,7 +2,7 @@ export type Project = {
   id: number;
   title: string;
   desc: string;
-  url: string;
+  url?: string;
   github?: string;
   docs?: string;
 };
@@ -36,13 +36,15 @@ export const profile = {
   guiUrl: "https://gunaseelan.dev",
   homeUrl: "https://terminal.gunaseelan.dev",
   repoUrl: "https://github.com/gunaseelan25/terminal-portfolio",
+  resumeUrl: "https://gunaseelan.dev/resume.pdf",
   aboutGreeting:
-    "Hi, I am Guna. I build cross-chain infrastructure that makes multi-chain interactions feel effortless.",
+    "Hi, I am Guna. I build backend systems that move real money, and run them in production.",
 
   about: [
-    "Blockchain engineer building production-grade infrastructure across Aptos, Solana, and EVM ecosystems.",
-    "Focused on cross-chain protocols, DeFi aggregation, payment infrastructure, and chain abstraction.",
-    "I enjoy hiding complexity in the backend so swaps, payments, and cross-chain experiences just work.",
+    "Backend and DevOps engineer with 5+ years on payment, trading and transaction systems in TypeScript and Node.js.",
+    "I own services end to end: APIs, PostgreSQL and Redis, CI/CD, Docker, Kubernetes, AWS and Cloudflare.",
+    "Most of it shipped in Web3: a payment gateway settling in under 60s across 10 networks, and a prediction-market platform on Avalanche.",
+    "I enjoy building products from scratch and making complex systems simple to use.",
   ],
   ascii: [
     " ██████╗ ██╗   ██╗ ███╗   ██╗  █████╗ ",
@@ -64,38 +66,43 @@ export const education: EducationItem[] = [
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Xyra Payment",
-    desc: "Cross-chain payment gateway that settles to any chain in under 60 seconds with exact output amounts. QR-based deposits let users fund from any chain instantly.",
+    title: "Xyra Payment Gateway",
+    desc: "Merchant payment gateway that settles in under 60 seconds with exact output amounts, orchestrating CCTP, Relay and Across across 10 networks behind one TypeScript backend. QR deposits and per-user deposit addresses on Alchemy webhooks.",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
     docs: "https://docs.xyralabs.io/payment-api/payment-api-overview",
   },
   {
     id: 2,
-    title: "XyraLabs Aggregator — Aptos DEX Aggregator",
-    desc: "Move smart contracts for multi-path split routing across 10+ Aptos DEXs. Reverse AMM math for exact-output swaps and a parallelized TypeScript aggregator powered by worker threads.",
+    title: "Vistapex",
+    desc: "Prediction-market trading platform on Avalanche that routes orders to Polymarket's order book. Market resolution service, per-user WebSocket feed, copy trading with risk limits, and k3s deploys with automatic rollback.",
+  },
+  {
+    id: 3,
+    title: "Trade-Routing API",
+    desc: "Path-finding and order-splitting engine across 10+ liquidity venues with reverse pricing math for exact-output trades. Redis cache layer, worker-thread quote pool with a priority queue, API keys, integrator fees and rate limiting.",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
     docs: "https://docs.xyralabs.io/aggregator-api/aggregator-api-overview",
   },
   {
-    id: 3,
-    title: "XyraLabs Cross-Chain Aggregator",
-    desc: "Cross-chain bridge infrastructure across 7+ chains using CCTP v1/v2, Relay, and Across. Unified TypeScript interfaces spanning Solana, Aptos, and EVM ecosystems.",
+    id: 4,
+    title: "Cross-Chain Transfer SDKs",
+    desc: "Unified TypeScript SDKs over CCTP, Relay and Across across 7+ networks, plus the initial transfer relay service (Fastify, PostgreSQL, TypeORM).",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
     docs: "https://docs.xyralabs.io/cross-chain-swaps/amm-dex-aggregator",
   },
   {
-    id: 4,
-    title: "Ethosx Operps",
-    desc: "Derivatives trading platform spanning TradFi and crypto. Led smart contract integrations on Arbitrum and BSC, backend trade execution systems, and the frontend built with wagmi.",
+    id: 5,
+    title: "EthosX OPerps",
+    desc: "Perpetual options trading platform: trade execution backend in Node.js, full-stack React frontend with wagmi, and Solidity contract integration on Arbitrum and BSC.",
     url: "https://operps.ethosx.finance",
     github: "https://x.com/ethosx_finance?lang=en",
     docs: "https://ethosx.gitbook.io/ethosx-kanalabs-operps",
   },
   {
-    id: 5,
+    id: 6,
     title: "OBLIQ",
     desc: "Gasless SDK for Solana with 1-click onboarding, sponsored transactions, and USDC gas payments.",
     url: "https://obliq-demo.vercel.app",
@@ -103,7 +110,7 @@ export const projects: Project[] = [
     docs: "https://www.npmjs.com/package/obliq-sdk",
   },
   {
-    id: 6,
+    id: 7,
     title: "Sui Liquid Staking",
     desc: "Liquid staking primitive for Sui submitted to the Sui Foundation Hackathon. Shortlisted globally and shipped end-to-end within a weekend.",
     url: "https://github.com/gunaseelan25",
@@ -176,6 +183,7 @@ export const commands: CommandInfo[] = [
   { cmd: "projects", desc: "view selected projects", tab: 8 },
   { cmd: "pwd", desc: "print current working directory", tab: 13 },
   { cmd: "repo", desc: "open the GitHub repository", tab: 12 },
+  { cmd: "resume", desc: "open my resume (PDF)", tab: 10 },
   { cmd: "socials", desc: "check social links", tab: 9 },
   { cmd: "theme", desc: "cycle the color scheme", tab: 11 },
   { cmd: "themes", desc: "list and set themes", tab: 10 },

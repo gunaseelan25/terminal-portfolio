@@ -1,7 +1,7 @@
 {
   "name": "Terminal Portfolio by Guna",
   "short_name": "Terminal",
-  "description": "Guna's terminal portfolio website coded with ReactJS.",
+  "description": "Terminal portfolio of Gunaseelan, a backend and DevOps engineer building payment, trading and real-time systems.",
   "start_url": "/",
   "icons": [
     {
