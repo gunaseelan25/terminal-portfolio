@@ -70,12 +70,12 @@ export const projects: Project[] = [
     desc: "Merchant payment gateway that settles in under 60 seconds with exact output amounts, orchestrating CCTP, Relay and Across across 10 networks behind one TypeScript backend. QR deposits and per-user deposit addresses on Alchemy webhooks.",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
-    docs: "https://docs.xyralabs.io/payment-api/payment-api-overview",
   },
   {
     id: 2,
     title: "Vistapex",
     desc: "Prediction-market trading platform on Avalanche that routes orders to Polymarket's order book. Market resolution service, per-user WebSocket feed, copy trading with risk limits, and k3s deploys with automatic rollback.",
+    url: "https://www.vistapex.trade",
   },
   {
     id: 3,
@@ -83,7 +83,6 @@ export const projects: Project[] = [
     desc: "Path-finding and order-splitting engine across 10+ liquidity venues with reverse pricing math for exact-output trades. Redis cache layer, worker-thread quote pool with a priority queue, API keys, integrator fees and rate limiting.",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
-    docs: "https://docs.xyralabs.io/aggregator-api/aggregator-api-overview",
   },
   {
     id: 4,
@@ -91,7 +90,6 @@ export const projects: Project[] = [
     desc: "Unified TypeScript SDKs over CCTP, Relay and Across across 7+ networks, plus the initial transfer relay service (Fastify, PostgreSQL, TypeORM).",
     url: "https://xyra.trade/swap",
     github: "https://github.com/kanalabs",
-    docs: "https://docs.xyralabs.io/cross-chain-swaps/amm-dex-aggregator",
   },
   {
     id: 5,
