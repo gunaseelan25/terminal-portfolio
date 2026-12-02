@@ -166,14 +166,8 @@ describe("Terminal Component", () => {
       expect(window.open).toHaveBeenCalledWith(profile.resumeUrl, "_blank");
     });
 
-    it("should not open a tab for 'projects go 2' when the project has no url", async () => {
-      await user.type(terminalInput, "projects go 2{enter}");
-      expect(window.open).not.toHaveBeenCalled();
-      expect(screen.getByTestId("projects-invalid-arg")).toBeInTheDocument();
-    });
-
     const nums = [1, 2, 3, 4];
-    const projectNums = [1, 3, 4, 5]; // project 2 (Vistapex) has no public url
+    const projectNums = [1, 2, 3, 4, 5];
     projectNums.forEach(num => {
       it(`should redirect to project URL when user type 'projects go ${num}' cmd`, async () => {
         await user.type(terminalInput, `projects go ${num}{enter}`);
